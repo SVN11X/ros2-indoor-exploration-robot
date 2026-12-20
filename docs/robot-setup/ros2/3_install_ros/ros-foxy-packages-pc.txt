@@ -349,3 +349,4 @@ ros-foxy-velocity-controllers 0.9.0-1focal.20230527.055437
 ros-foxy-visualization-msgs 2.0.5-1focal.20230527.051643
 ros-foxy-xacro 2.0.7-1focal.20230527.034737
 ros-foxy-yaml-cpp-vendor 7.0.3-1focal.20230527.034033
+ros-foxy-zstd-vendor 0.3.11-1focal.20230531.174848

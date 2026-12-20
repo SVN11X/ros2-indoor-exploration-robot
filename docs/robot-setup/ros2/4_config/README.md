@@ -141,7 +141,13 @@ dtoverlay=disable-bt
 
 El mismo archivo tiene además `start_x=1` y `gpu_mem=128`, que activan la cámara, y `total_mem=3072`, que limita la RAM que usa el sistema a 3 GB.
 
-En `/boot/firmware/cmdline.txt` no debe aparecer `console=serial0`, `console=ttyAMA0` ni `console=ttyS0`. Si aparece, Linux usa la UART como consola y el LIDAR no puede usarla. Bórrala de la línea y reinicia:
+En `/boot/firmware/cmdline.txt` no debe aparecer `console=serial0`, `console=ttyAMA0` ni `console=ttyS0`. Si aparece, Linux usa la UART como consola y el LIDAR no puede usarla, así que hay que borrarla. En la Raspberry del robot la línea queda así:
+
+```text
+elevator=deadline net.ifnames=0 dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 rootwait fixrtc quiet splash usbcore.autosuspend=-1 dwc_otg.lpm_enable=0
+```
+
+`usbcore.autosuspend=-1` impide que Linux suspenda los dispositivos USB para ahorrar energía. Después de cambiar cualquiera de los dos archivos, reinicia:
 
 ```bash
 sudo reboot

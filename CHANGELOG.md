@@ -10,7 +10,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - The thesis figures in `docs/images/`: diagrams with their source PowerPoint in `diagrams/`, photos of the parts in `components/`, Gazebo and RViz captures, Fusion 360 renders and new photos of the robot. The READMEs show them where they explain the robot, the firmware, the ROS 2 packages and the experiments. `docs/gantt-chart.pdf` holds the project schedule and `mechanical/robot/robot-v2-drawing.pdf` the drawing of the robot.
 - 3D models of the built robot (v2), its first chassis design (v1) and 11 parts in `mechanical/`, with renders in the READMEs and STL copies that GitHub shows in 3D. A clone or pull skips the CAD files. `git lfs pull --include="mechanical/**" --exclude=""` downloads them.
 - The udev rules of the Raspberry Pi in `scripts/robot-setup/99-robot.rules`, which create `/dev/motor_controller` and `/dev/rlidar_gpio`, and section 8 of `docs/robot-setup/ros2/4_config/` with the UART settings the LIDAR needs.
-- The ROS 2 Foxy packages and versions installed on the thesis PC in `docs/robot-setup/ros2/3_install_ros/ros-foxy-packages-pc.txt`, with steps to compare another installation.
+- The ROS 2 Foxy packages and versions installed on the thesis PC and on the robot's Raspberry Pi in `docs/robot-setup/ros2/3_install_ros/`, with steps to compare another installation.
 
 ### Changed
 

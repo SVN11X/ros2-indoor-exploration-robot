@@ -67,7 +67,12 @@ ros2 run demo_nodes_cpp talker
 
 ## 6. Versiones exactas
 
-[ros-foxy-packages-pc.txt](ros-foxy-packages-pc.txt) lista los paquetes de ROS 2 Foxy instalados en el PC donde se hizo la tesis, cada uno con su versión. Sirve para comparar otra instalación con la original. Ejecuta en tu PC, desde la carpeta de esta guía:
+Estas listas tienen los paquetes de ROS 2 Foxy instalados en los equipos de la tesis, cada uno con su versión:
+
+- [ros-foxy-packages-pc.txt](ros-foxy-packages-pc.txt): el PC.
+- [ros-foxy-packages-pi.txt](ros-foxy-packages-pi.txt): la Raspberry Pi del robot.
+
+Sirven para comparar otra instalación con la original. Ejecuta en tu equipo, desde la carpeta de esta guía:
 
 ```bash
 dpkg-query -W -f='${Package} ${Version}\n' "ros-foxy-*" | awk 'NF==2' > ~/mis-paquetes.txt
@@ -77,4 +82,4 @@ dpkg-query -W -f='${Package} ${Version}\n' "ros-foxy-*" | awk 'NF==2' > ~/mis-pa
 diff ros-foxy-packages-pc.txt ~/mis-paquetes.txt
 ```
 
-`awk 'NF==2'` deja fuera los paquetes que dpkg conoce pero no tiene instalados. Si `diff` no muestra nada, tienes las mismas versiones.
+En la Raspberry, compara con `ros-foxy-packages-pi.txt`. `awk 'NF==2'` deja fuera los paquetes que dpkg conoce pero no tiene instalados. Si `diff` no muestra nada, tienes las mismas versiones.
