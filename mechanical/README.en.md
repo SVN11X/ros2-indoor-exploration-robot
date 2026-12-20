@@ -71,6 +71,7 @@ The models that also have an `.f3d` file keep it next to the `.step`, with the s
 ## View and download
 
 - View in 3D: GitHub opens `.stl` files in a viewer where you can rotate, pan and zoom the model. Open [robot-v2.stl](robot/robot-v2.stl) or [robot-v1.stl](robot/robot-v1.stl). The v2 copy has its mesh simplified to 90,000 triangles so GitHub can show it.
+- Print: the STL copies hold the whole robot and are for viewing, not printing. Export each chassis and cover part to STL from `robot-v2.f3z` with Fusion 360, or from `robot-v2.step` with another CAD program.
 - Download everything: the `.step`, `.f3d`, `.f3z`, `.blend` and `.glb` files are in Git LFS, which stores large files outside the history. `.lfsconfig` makes a clone or pull skip them, so the Raspberry Pi does not download 190 MB it does not use. On your disk they show up as small text files until you run, from the repository folder:
 
   ```bash
