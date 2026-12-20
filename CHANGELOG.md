@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Changed
 
+- The wiring diagram in `docs/images/diagrams/` is the final one of the thesis, with the LIDAR on the GPIO UART, as the code expects. Its Fritzing source, `wiring-diagram.fzz`, sits next to it.
 - `src/` holds only ROS 2 packages. The firmware is in `firmware/`, the launch scripts in `scripts/launch/`, the Raspberry Pi setup scripts in `scripts/robot-setup/` and the thesis experiments in `experiments/`. `docs/thesis-paths.md` maps the old paths the thesis cites.
 - Images, cost spreadsheets and setup guides moved into `docs/`.
 - Large mapping session files are stored in Git LFS. Run `git lfs install` before `git pull`.

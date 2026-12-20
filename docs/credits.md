@@ -27,4 +27,4 @@ The MIT license in `LICENSE` does not cover the third-party models below. The ow
 | Path | Origin | License |
 | --- | --- | --- |
 | `docs/images/components/` | 15 product photos from stores or manufacturers. Source not recorded | Not recorded. The MIT license does not cover them |
-| `docs/images/diagrams/wiring-diagram.png` | The author's drawing, made in Fritzing | MIT (`LICENSE`) |
+| `docs/images/diagrams/wiring-diagram.png` and `wiring-diagram.fzz` | The author's drawing, made in Fritzing 1.0.3. The same files as `figures/05-implementation/circuit-diagram.*` in [SVN11X/doc_tesis](https://github.com/SVN11X/doc_tesis) | The drawing: MIT (`LICENSE`). The `.fzz` also bundles Fritzing part definitions by other authors, which MIT does not cover: L298N DC motor driver (Florian Schäffer), mini boost module, 18650 battery holder, RPlidar A1M8 and Wago 221-415 (Peter Van Epp), DC motor with two-phase hall encoder (Tobias Weis), Raspberry Pi NoIR camera (Haley Foard), USB A and micro USB B plugs (Franz Pucher). Their licenses were not recorded |
