@@ -7,7 +7,7 @@ Scripts para lanzar el sistema y preparar la Raspberry Pi.
 ## Qué va aquí
 
 - `launch/`: arranque completo del robot real (`launch_robot_all.sh`), de la simulación (`launch_sim_all.sh`) y de las sesiones de mapeo con exploración (`launch_mapeo_all.sh`). Los archivos `mapeo*.txt` guardan los comandos de cada modo.
-- `robot-setup/`: diagnóstico y ajustes de la Raspberry Pi, como el estado del sistema (`check_salud.sh`), los puertos USB y GPIO del LIDAR y la optimización del arranque.
+- `robot-setup/`: diagnóstico y ajustes de la Raspberry Pi, como el estado del sistema (`check_salud.sh`), los puertos USB y GPIO del LIDAR, la optimización del arranque y las reglas udev que dan nombre a los puertos del Arduino y del LIDAR (`99-robot.rules`).
 
 ## Qué no va aquí
 
@@ -17,7 +17,7 @@ Scripts para lanzar el sistema y preparar la Raspberry Pi.
 
 ## Nombres
 
-snake_case con extensión `.sh`. La mayoría de los scripts de `robot-setup/` explican su uso en las primeras líneas.
+snake_case con extensión `.sh`. Las reglas udev siguen el formato de udev: número de orden, nombre y extensión `.rules`. La mayoría de los scripts de `robot-setup/` explican su uso en las primeras líneas.
 
 ## Uso
 

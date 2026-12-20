@@ -6,6 +6,8 @@ Workspace de ROS 2 del trabajo de titulación de Ingeniería Civil Electrónica 
 
 **Estado:** terminado. El código y los datos corresponden a la versión final de la tesis.
 
+**Tesis:** el documento entregado está en [thesis-corrected-v2.pdf](https://github.com/SVN11X/doc_tesis/blob/main/docs/submitted/thesis-corrected-v2.pdf). Su fuente en LaTeX y la presentación de la defensa están en [SVN11X/doc_tesis](https://github.com/SVN11X/doc_tesis).
+
 <p align="center">
   <img src="docs/images/robot/robot-right-side-close.jpg" height="270" alt="Vista lateral del robot">
   <a href="https://github.com/SVN11X/ros2-indoor-exploration-robot/releases/download/demo-videos/2026-02-10-exploration-modular-arena.mp4"><img src="docs/videos/2026-02-10-exploration-modular-arena.gif" height="270" alt="El robot explora la arena modular de pruebas"></a>

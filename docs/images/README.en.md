@@ -111,7 +111,7 @@ The videos of the experiments are in [docs/videos/](../videos/README.en.md).
 
 ## Diagrams
 
-Thesis figures. Each PNG has its source PowerPoint next to it, with the same name and the `.pptx` extension. The README of each folder shows them where they explain something.
+Thesis figures. Most have their source PowerPoint next to them, with the same name and the `.pptx` extension. The wiring diagram has its Fritzing file next to it, `wiring-diagram.fzz`. The README of each folder shows them where they explain something.
 
 - General: [digital twin](diagrams/digital-twin-sync.png), [repository on the PC and on the robot](diagrams/workspace-folders.png), [wiring](diagrams/wiring-diagram.png) and [power use](diagrams/power-budget.png).
 - Firmware: [files](diagrams/firmware-file-tree.png), [architecture](diagrams/firmware-architecture.png), [startup](diagrams/firmware-startup-sequence.png), [control cycle](diagrams/firmware-control-sequence.png), [unit conversion](diagrams/ros2-control-unit-conversion.png) and [encoder states](diagrams/encoder-quadrature-states.jpg).

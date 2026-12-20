@@ -64,3 +64,22 @@ To confirm everything installed correctly, open a terminal and run the example n
 ros2 run demo_nodes_cpp talker
 ```
 *(You should see "Publishing: Hello World" messages on screen).*
+
+## 6. Exact Versions
+
+These lists hold the ROS 2 Foxy packages installed on the thesis machines, each with its version:
+
+- [ros-foxy-packages-pc.txt](ros-foxy-packages-pc.txt): the PC.
+- [ros-foxy-packages-pi.txt](ros-foxy-packages-pi.txt): the robot's Raspberry Pi.
+
+Use them to compare another installation with the original one. Run on your machine, from the folder of this guide:
+
+```bash
+dpkg-query -W -f='${Package} ${Version}\n' "ros-foxy-*" | awk 'NF==2' > ~/mis-paquetes.txt
+```
+
+```bash
+diff ros-foxy-packages-pc.txt ~/mis-paquetes.txt
+```
+
+On the Raspberry Pi, compare with `ros-foxy-packages-pi.txt`. `awk 'NF==2'` leaves out the packages dpkg knows about but has not installed. If `diff` prints nothing, you have the same versions.

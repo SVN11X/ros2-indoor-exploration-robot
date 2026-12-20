@@ -14,6 +14,7 @@ Pruebas de campo y de simulación de la tesis, con sus scripts y sus resultados 
 
 ## Qué no va aquí
 
+- Los datos de las grabaciones (`.db3`). Un rosbag es una grabación de los topics de ROS 2. Cada carpeta de rosbag guarda solo su `metadata.yaml`, que dice qué topics tenía, cuántos mensajes y cuánto duró. Para repetir una prueba, un script graba un rosbag nuevo: el `run_*.sh` de cada prueba de odometría, `scripts/launch/launch_mapeo_all.sh` en el robot real y `scripts/launch/launch_sim_all.sh` en la simulación. La razón está en [docs/decisions/0006-raw-rosbags-not-published.md](../docs/decisions/0006-raw-rosbags-not-published.md).
 - Paquetes de ROS 2 (van en `src/`).
 - Scripts para lanzar el robot o la simulación (van en `scripts/launch/`).
 - Pruebas automáticas que corren sin robot ni Gazebo (irían en `tests/`).

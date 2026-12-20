@@ -14,6 +14,7 @@ Field and simulation experiments of the thesis, with their scripts and recorded 
 
 ## What does not go here
 
+- The recorded data (`.db3`). A rosbag is a recording of ROS 2 topics. Each rosbag folder keeps only its `metadata.yaml`, which says which topics it held, how many messages and how long it lasted. To repeat a test, a script records a new rosbag: the `run_*.sh` of each odometry test, `scripts/launch/launch_mapeo_all.sh` on the real robot and `scripts/launch/launch_sim_all.sh` in the simulation. The reason is in [docs/decisions/0006-raw-rosbags-not-published.md](../docs/decisions/0006-raw-rosbags-not-published.md).
 - ROS 2 packages (they go in `src/`).
 - Scripts that launch the robot or the simulation (they go in `scripts/launch/`).
 - Automated tests that run without the robot or Gazebo (they would go in `tests/`).

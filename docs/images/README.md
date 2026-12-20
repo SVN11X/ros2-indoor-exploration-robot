@@ -111,7 +111,7 @@ Los videos de las pruebas están en [docs/videos/](../videos/README.md).
 
 ## Diagramas
 
-Figuras de la tesis. Cada PNG tiene al lado su PowerPoint de origen, con el mismo nombre y extensión `.pptx`. Los README de cada carpeta las muestran donde explican algo.
+Figuras de la tesis. La mayoría tiene al lado su PowerPoint de origen, con el mismo nombre y extensión `.pptx`. El diagrama de conexiones tiene al lado su archivo de Fritzing, `wiring-diagram.fzz`. Los README de cada carpeta las muestran donde explican algo.
 
 - General: [gemelo digital](diagrams/digital-twin-sync.png), [repositorio en el PC y en el robot](diagrams/workspace-folders.png), [conexiones eléctricas](diagrams/wiring-diagram.png) y [consumo de potencia](diagrams/power-budget.png).
 - Firmware: [archivos](diagrams/firmware-file-tree.png), [arquitectura](diagrams/firmware-architecture.png), [arranque](diagrams/firmware-startup-sequence.png), [ciclo de control](diagrams/firmware-control-sequence.png), [conversión de unidades](diagrams/ros2-control-unit-conversion.png) y [estados del encoder](diagrams/encoder-quadrature-states.jpg).

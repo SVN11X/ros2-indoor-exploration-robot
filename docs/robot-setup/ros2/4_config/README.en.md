@@ -2,7 +2,7 @@
 
 Spanish version: [README.md](README.md)
 
-Guide to build, launch the simulation, and set up the camera and joystick on the Raspberry Pi and the PC.
+Guide to build, launch the simulation, and set up the camera, the joystick and the Arduino and LIDAR ports on the Raspberry Pi and the PC.
 
 > **Requirement:** ROS 2 Foxy and `colcon` installed.
 
@@ -118,3 +118,79 @@ Install the joystick driver node for ROS 2:
 ```bash
 sudo apt install ros-foxy-joy-linux
 ```
+
+---
+
+## 8. Arduino and LIDAR Ports (Raspberry Pi)
+
+The code looks for the Arduino at `/dev/motor_controller` and for the LIDAR at `/dev/rlidar_gpio`. Linux does not create those names by itself. The udev rules in [scripts/robot-setup/99-robot.rules](../../../../scripts/robot-setup/99-robot.rules), copied from the robot's Raspberry Pi, create them. udev is the part of Linux that gives devices fixed names.
+
+### 8.1. UART on the GPIO Pins
+
+The LIDAR sends its data through the UART on GPIO 14 and 15. The UART is the board's serial port. Over USB the LIDAR does not get enough current, so the DFR0205 module powers it and only the data goes through the GPIO pins.
+
+The robot's Raspberry Pi has these two lines in `/boot/firmware/config.txt`:
+
+```ini
+enable_uart=1
+dtoverlay=disable-bt
+```
+
+- `enable_uart=1` turns on the UART.
+- `dtoverlay=disable-bt` turns off Bluetooth, which holds the full UART (PL011), and moves that UART to GPIO 14 and 15. Without this line the GPIO pins get the mini UART, which is unstable at 115200 baud.
+
+The same file also has `start_x=1` and `gpu_mem=128`, which turn on the camera, and `total_mem=3072`, which limits the RAM the system uses to 3 GB.
+
+`/boot/firmware/cmdline.txt` must not contain `console=serial0`, `console=ttyAMA0` or `console=ttyS0`. If it does, Linux uses the UART as a console and the LIDAR cannot use it, so delete it. On the robot's Raspberry Pi the line reads:
+
+```text
+elevator=deadline net.ifnames=0 dwc_otg.lpm_enable=0 console=tty1 root=LABEL=writable rootfstype=ext4 rootwait fixrtc quiet splash usbcore.autosuspend=-1 dwc_otg.lpm_enable=0
+```
+
+`usbcore.autosuspend=-1` stops Linux from suspending USB devices to save power. After you change either file, reboot:
+
+```bash
+sudo reboot
+```
+
+### 8.2. udev Rules
+
+On the Raspberry Pi, add your user to the `dialout` group, which gives access to the serial ports:
+
+```bash
+sudo usermod -aG dialout $USER
+```
+
+Copy the rules and reload them:
+
+```bash
+sudo cp ~/robot_ws/scripts/robot-setup/99-robot.rules /etc/udev/rules.d/
+```
+
+```bash
+sudo udevadm control --reload-rules
+```
+
+```bash
+sudo udevadm trigger
+```
+
+| Name | Device |
+| --- | --- |
+| `/dev/motor_controller` | Arduino Nano, with a CH340 USB chip. The rule clears the port's `hupcl` option so the Arduino does not reset every time the port opens and closes. |
+| `/dev/rlidar_gpio` | LIDAR on the GPIO UART (`ttyAMA0`). `src/articubot_one/launch/rplidar.launch.py` uses it. |
+| `/dev/rplidar` | LIDAR over USB, with its CP2102 adapter. Only `scripts/robot-setup/check_usb_lidar.sh` and `experiments/check/check_lidar.sh` use it. |
+
+The first rule in the file creates no name. It turns off Wi-Fi power saving to improve SSH latency.
+
+### 8.3. Check
+
+```bash
+ls -l /dev/motor_controller /dev/rlidar_gpio
+```
+
+```bash
+bash ~/robot_ws/scripts/robot-setup/check_gpio_lidar.sh
+```
+
+The script checks the UART, the serial console, the udev rule, the permissions and the LIDAR's reply in 9 steps.
