@@ -25,3 +25,7 @@ The standard asks for repository content in English. The thesis is in Spanish an
 
 - A README change must update both files.
 - To undo it, delete the `README.en.md` files and `docs/overview.en.md`.
+
+## Update 2026-12-30
+
+The owner asked for the README format of SVN11X/standards in every repository. The English copy of the root README is now `README.en.md`. `docs/overview.en.md` keeps the full detail.

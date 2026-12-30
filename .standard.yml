@@ -8,7 +8,7 @@ setup: done
 license: MIT
 content_language: es
 github:
-  description: ROS 2 workspace of a differential drive robot for autonomous indoor exploration and navigation (UTEM thesis).
+  description: "Programas de un robot de bajo costo que recorre solo un recinto y dibuja su plano, hecho para una tesis universitaria."
   homepage: ''
   topics:
   - software
