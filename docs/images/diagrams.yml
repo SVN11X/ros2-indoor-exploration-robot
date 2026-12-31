@@ -1,0 +1,25 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../ros2-indoor-exploration-robot/docs/images
+
+diagrams:
+  mission:
+    format: steps
+    title: {es: "¿Qué logra el robot?", en: "What does the robot do?"}
+    alt:
+      es: "El robot empieza en un lugar que no conoce, lo recorre solo y entrega un plano."
+      en: "The robot starts in a place it does not know, goes through it by itself and gives a floor plan."
+    cards:
+      - {role: problem, icon: question, es: ["Lugar", "desconocido"], en: ["A place", "it does not know"]}
+      - {role: work, icon: robot, es: ["Lo recorre", "sin control manual"], en: ["Goes around", "with no remote"]}
+      - {role: ok, icon: image, es: ["Plano", "del recinto"], en: ["Floor plan", "of the room"]}
+
+  how-it-works:
+    format: steps
+    title: {es: "¿Cómo se mueve y mapea?", en: "How does it move and map?"}
+    alt:
+      es: "Un láser mide las distancias, un programa arma el mapa, otro elige el camino y una placa mueve las ruedas."
+      en: "A laser measures distances, one program builds the map, another picks the path and a board drives the wheels."
+    cards:
+      - {role: work, icon: study, es: ["Láser", "mide distancias"], en: ["Laser", "measures"]}
+      - {role: work, icon: image, es: ["Programas", "mapa y camino"], en: ["Programs", "map and path"]}
+      - {role: work, icon: circuit, es: ["Arduino", "mueve ruedas"], en: ["Arduino", "drives"]}

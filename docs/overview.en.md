@@ -1,6 +1,6 @@
 # Autonomous indoor navigation and exploration with a differential drive robot
 
-Spanish version: [README.md](../README.md)
+This page keeps the full detail. Short page: [README.en.md](../README.en.md), and in Spanish [README.md](../README.md).
 
 ROS 2 workspace of an Electronic Civil Engineering thesis at Universidad Tecnológica Metropolitana (UTEM, 2026). A low-cost differential drive robot builds a 2D map of a room with SLAM and explores it on its own, heading to frontiers it generates automatically.
 
